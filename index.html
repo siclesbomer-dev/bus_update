@@ -38,12 +38,12 @@
     font-weight: 400;
   }
 
-  /* Шапка (Волна как на фото) */
+  /* Шапка (Плавная волна как на фото) */
   .header-wave {
     position: relative; 
-    height: 170px; 
+    height: 180px; 
     overflow: hidden;
-    background: var(--header-bg); /* Запасной цвет */
+    background: var(--header-bg);
   }
   .wave-svg {
     position: absolute;
@@ -55,7 +55,7 @@
   }
   .header-content {
     position: relative; z-index: 2; text-align: center; color: #fff;
-    font-size: 18px; font-weight: 400; padding-top: 70px; letter-spacing: 0.5px;
+    font-size: 18px; font-weight: 400; padding-top: 75px; letter-spacing: 0.5px;
   }
 
   /* Основной контент */
@@ -64,7 +64,7 @@
     position: relative; z-index: 10; text-align: center;
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - 170px); /* Растягиваем на весь экран */
+    min-height: calc(100vh - 180px);
   }
   
   .qr-logo {
@@ -125,7 +125,7 @@
 
   /* Нижний блок для контролера (прижат к низу) */
   .bottom-actions {
-    margin-top: auto; /* Прижимает блок к низу экрана */
+    margin-top: auto; 
     padding-top: 30px;
     display: flex;
     flex-direction: column;
@@ -304,13 +304,13 @@
   </section>
 
   <div id="mainPage" class="hidden">
-    <!-- Волна точно как на первом фото -->
+    <!-- Идеальная волна (плавная дуга) -->
     <header class="header-wave">
       <svg class="wave-svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
-        <!-- Темная волна сверху -->
-        <path fill="var(--wave-top)" d="M0,0 L1440,0 L1440,90 C1100,160 340,160 0,90 Z"></path>
-        <!-- Светлая волна (фон страницы) снизу -->
-        <path fill="var(--bg)" d="M0,110 C340,180 1100,180 1440,110 L1440,200 L0,200 Z"></path>
+        <!-- Темный слой -->
+        <path fill="var(--wave-top)" d="M0,0 L1440,0 L1440,80 Q720,160 0,80 Z"></path>
+        <!-- Светлый слой (фон) -->
+        <path fill="var(--bg)" d="M0,100 Q720,180 1440,100 L1440,200 L0,200 Z"></path>
       </svg>
       <div class="header-content">— Оплата проезда —</div>
     </header>
@@ -712,4 +712,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 </body>
-  </html>
+</html>
