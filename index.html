@@ -8,7 +8,7 @@
 <title>Оплата проезда</title>
 <style>
   /* =========================================
-     БАЗОВЫЕ СТИЛИ (ТОЛЬКО ОДНА ТЕМА)
+     БАЗОВЫЕ СТИЛИ
      ========================================= */
   :root {
     --bg: #f2f4f7;
@@ -24,7 +24,6 @@
     --input-bg: #f8f9fb;
     --modal-bg: #ffffff;
     --shadow: 0 10px 40px rgba(0,0,0,0.06);
-    --qr-bg: #ffffff;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
@@ -36,54 +35,40 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-    font-weight: 400; 
+    font-weight: 400;
   }
 
-  /* Шапка (Волна) */
+  /* Шапка (Волна как на фото) */
   .header-wave {
     position: relative; 
-    height: 170px; /* Чуть уменьшили высоту */
-    background: var(--header-bg); 
+    height: 170px; 
     overflow: hidden;
+    background: var(--header-bg); /* Запасной цвет */
   }
-  .header-wave::before {
-    content: ""; 
-    position: absolute; 
-    top: -60px; 
-    left: -10%; 
-    width: 120%; 
-    height: 140px;
-    background: var(--wave-top); 
-    border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  }
-  .header-wave::after {
-    content: ""; 
-    position: absolute; 
-    bottom: -40px; 
-    left: -10%; 
-    width: 120%; 
-    height: 110px;
-    background: var(--bg); 
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0; 
-    z-index: 1;
+  .wave-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
   }
   .header-content {
     position: relative; z-index: 2; text-align: center; color: #fff;
-    font-size: 18px; /* Уменьшено */
-    font-weight: 400; 
-    padding-top: 75px; 
-    letter-spacing: 0.5px;
+    font-size: 18px; font-weight: 400; padding-top: 70px; letter-spacing: 0.5px;
   }
 
   /* Основной контент */
   .main-container {
-    padding: 0 20px 40px; max-width: 440px; margin: -20px auto 0;
+    padding: 0 20px 30px; max-width: 440px; margin: -30px auto 0;
     position: relative; z-index: 10; text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 170px); /* Растягиваем на весь экран */
   }
   
   .qr-logo {
-    width: 70px; height: 70px; /* Уменьшено */
-    background: var(--card-bg); border-radius: 16px;
+    width: 70px; height: 70px; background: var(--card-bg); border-radius: 16px;
     margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;
     box-shadow: var(--shadow); overflow: hidden;
   }
@@ -93,58 +78,38 @@
     font-size: 26px; font-weight: 500; color: #fff; letter-spacing: -2px;
   }
 
-  .route-title { 
-    font-size: 20px; /* Уменьшено */
-    font-weight: 500; color: var(--text-main); margin-bottom: 8px; 
-  }
-  .price { 
-    font-size: 36px; /* Уменьшено */
-    font-weight: 400; margin: 0 0 15px; letter-spacing: -0.5px; color: var(--text-main); 
-  }
+  .route-title { font-size: 20px; font-weight: 500; color: var(--text-main); margin-bottom: 8px; }
+  .price { font-size: 36px; font-weight: 400; margin: 0 0 15px; letter-spacing: -0.5px; color: var(--text-main); }
 
-  .info-block { 
-    font-size: 15px; /* Уменьшено */
-    color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; font-weight: 400; 
-  }
+  .info-block { font-size: 15px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; font-weight: 400; }
   .info-block span { color: var(--text-main); font-weight: 400; }
 
-  /* Контейнер для QR без рамки и теней */
+  /* Контейнер для QR */
   .qr-container {
-    margin: 0 auto 20px; 
-    width: 260px; /* Чуть уменьшено для баланса с текстом */
-    height: 260px; 
-    background: transparent;
-    padding: 0; 
-    box-shadow: none; 
-    display: flex; 
-    align-items: center; 
-    justify-content: center;
+    margin: 0 auto 20px; width: 260px; height: 260px; 
+    background: transparent; padding: 0; box-shadow: none; 
+    display: flex; align-items: center; justify-content: center;
   }
   .qr-container canvas { display: block; width: 100%; height: 100%; border-radius: 0; }
 
   .timer-container {
     display: inline-block; background: var(--input-bg); border-radius: 10px;
     padding: 6px 18px; margin-bottom: 20px; color: var(--text-muted); 
-    font-size: 13px; /* Уменьшено */
-    font-weight: 400; border: 1px solid var(--border-color);
+    font-size: 13px; font-weight: 400; border: 1px solid var(--border-color);
+    align-self: center;
   }
-  .timer-value {
-    font-size: 16px; /* Уменьшено */
-    font-weight: 400; color: var(--accent);
-    letter-spacing: 1px; font-variant-numeric: tabular-nums;
-  }
+  .timer-value { font-size: 16px; font-weight: 400; color: var(--accent); letter-spacing: 1px; font-variant-numeric: tabular-nums; }
 
   .pay-btn {
     width: 100%; border: 0; border-radius: 14px; padding: 15px 18px;
-    font-size: 16px; /* Уменьшено */
-    font-weight: 400; color: #fff;
+    font-size: 16px; font-weight: 400; color: #fff;
     background: var(--btn-gradient); cursor: pointer;
     box-shadow: 0 6px 20px var(--btn-shadow);
     margin-bottom: 20px; transition: transform 0.2s, opacity 0.2s;
   }
   .pay-btn:active { transform: scale(0.98); opacity: 0.8; }
 
-  /* Черная кнопка для чека */
+  /* Черная кнопка */
   .pay-btn.black-btn {
     background: #000000;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
@@ -154,8 +119,17 @@
   .status-badge {
     display: none; background: rgba(46, 125, 50, 0.15); color: #2e7d32;
     padding: 8px 14px; border-radius: 8px; font-weight: 400;
-    font-size: 14px; /* Уменьшено */
-    margin-bottom: 20px; border: 1px solid #2e7d3233;
+    font-size: 14px; margin-bottom: 15px; border: 1px solid #2e7d3233;
+    align-self: center;
+  }
+
+  /* Нижний блок для контролера (прижат к низу) */
+  .bottom-actions {
+    margin-top: auto; /* Прижимает блок к низу экрана */
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .progress-wrap { display: none; margin-top: 20px; }
@@ -173,30 +147,23 @@
     padding: 40px 28px; box-shadow: var(--shadow); text-align: center;
     border: 1px solid var(--border-color);
   }
-  .selector-card h2, .demo-card h2 { 
-    margin: 0 0 20px; font-size: 20px; /* Уменьшено */
-    font-weight: 500; color: var(--text-main); 
-  }
-  .selector-card p, .demo-card p { 
-    margin: 0 0 20px; color: var(--text-muted); font-size: 14px; /* Уменьшено */
-    font-weight: 400; 
-  }
+  .selector-card h2, .demo-card h2 { margin: 0 0 20px; font-size: 20px; font-weight: 500; color: var(--text-main); }
+  .selector-card p, .demo-card p { margin: 0 0 20px; color: var(--text-muted); font-size: 14px; font-weight: 400; }
 
   .type-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
   .type-btn, .route-btn {
     border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 10px; 
-    font-size: 15px; /* Уменьшено */
-    cursor: pointer; background: var(--input-bg); color: var(--text-main); font-weight: 400;
+    font-size: 15px; cursor: pointer; background: var(--input-bg); color: var(--text-main); font-weight: 400;
     transition: all 0.2s;
   }
   .type-btn:active, .route-btn:active { opacity: 0.7; transform: scale(0.97); }
   .type-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 15px var(--btn-shadow); }
   .route-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .route-btn { font-size: 14px; /* Уменьшено */ padding: 12px 8px; }
+  .route-btn { font-size: 14px; padding: 12px 8px; }
   .hidden { display: none !important; }
 
-  .result-title { font-size: 24px; /* Уменьшено */ line-height: 1.1; font-weight: 500; margin: 0 0 12px; color: var(--text-main); }
-  .result-subtitle { color: var(--text-muted); margin-bottom: 24px; font-size: 15px; /* Уменьшено */ font-weight: 400; }
+  .result-title { font-size: 24px; line-height: 1.1; font-weight: 500; margin: 0 0 12px; color: var(--text-main); }
+  .result-subtitle { color: var(--text-muted); margin-bottom: 24px; font-size: 15px; font-weight: 400; }
 
   /* Модальные окна */
   .modal-overlay {
@@ -210,35 +177,35 @@
     border-radius: 20px; padding: 24px; width: 90%; max-width: 320px;
     text-align: center; box-shadow: var(--shadow);
   }
-  .modal-card h3 { margin: 0 0 10px; font-size: 18px; /* Уменьшено */ color: var(--text-main); font-weight: 500; }
-  .modal-card p { margin: 0 0 16px; font-size: 13px; /* Уменьшено */ color: var(--text-muted); font-weight: 400; }
+  .modal-card h3 { margin: 0 0 10px; font-size: 18px; color: var(--text-main); font-weight: 500; }
+  .modal-card p { margin: 0 0 16px; font-size: 13px; color: var(--text-muted); font-weight: 400; }
   .modal-input {
-    width: 100%; padding: 14px; font-size: 16px; /* Уменьшено */ border: 2px solid var(--border-color); border-radius: 12px;
+    width: 100%; padding: 14px; font-size: 16px; border: 2px solid var(--border-color); border-radius: 12px;
     outline: none; margin-bottom: 16px; letter-spacing: 1px; text-align: center; background: var(--input-bg);
     color: var(--text-main); transition: border-color 0.2s; font-weight: 400;
   }
   .modal-input:focus { border-color: var(--accent); }
   .modal-actions { display: flex; gap: 10px; }
-  .modal-btn { flex: 1; padding: 12px; border: none; border-radius: 12px; font-size: 15px; /* Уменьшено */ font-weight: 400; cursor: pointer; transition: 0.2s; }
+  .modal-btn { flex: 1; padding: 12px; border: none; border-radius: 12px; font-size: 15px; font-weight: 400; cursor: pointer; transition: 0.2s; }
   .modal-btn:active { opacity: 0.7; transform: scale(0.97); }
   .modal-btn.cancel { background: var(--input-bg); color: var(--text-muted); border: 1px solid var(--border-color); }
   .modal-btn.save { background: var(--btn-gradient); color: #fff; }
-  .modal-error { color: #ff4d4d; font-size: 12px; /* Уменьшено */ margin-bottom: 10px; min-height: 16px; font-weight: 400; }
+  .modal-error { color: #ff4d4d; font-size: 12px; margin-bottom: 10px; min-height: 16px; font-weight: 400; }
 
   .garage-link {
-    display: inline-block; margin-top: 20px; font-size: 13px; /* Уменьшено */ color: var(--text-muted);
+    display: inline-block; font-size: 13px; color: var(--text-muted);
     background: none; border: none; text-decoration: underline; cursor: pointer; padding: 8px;
-    transition: 0.2s; font-weight: 400;
+    transition: 0.2s; font-weight: 400; opacity: 0.6;
   }
-  .garage-link:hover { color: var(--accent); }
+  .garage-link:hover { color: var(--accent); opacity: 1; }
 
   /* Блок «Написать разработчику» */
   .dev-trigger {
-    display: inline-block; margin-top: 12px; font-size: 13px; /* Уменьшено */ color: var(--text-muted);
+    display: inline-block; font-size: 13px; color: var(--text-muted);
     background: none; border: none; text-decoration: underline; cursor: pointer; padding: 8px;
-    transition: 0.2s; font-weight: 400;
+    transition: 0.2s; font-weight: 400; opacity: 0.6;
   }
-  .dev-trigger:hover { color: var(--accent); }
+  .dev-trigger:hover { color: var(--accent); opacity: 1; }
 
   .dev-modal-card {
     background: var(--modal-bg); border: 1px solid var(--border-color);
@@ -250,48 +217,48 @@
     width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
     background: var(--btn-gradient);
     display: flex; align-items: center; justify-content: center;
-    color: #fff; font-weight: 500; font-size: 18px; /* Уменьшено */ letter-spacing: -1px;
+    color: #fff; font-weight: 500; font-size: 18px; letter-spacing: -1px;
     box-shadow: 0 4px 10px var(--btn-shadow);
   }
-  .dev-modal-header h3 { margin: 0; font-size: 18px; /* Уменьшено */ color: var(--text-main); font-weight: 500; }
-  .dev-modal-header .dev-username { font-size: 12px; /* Уменьшено */ color: var(--accent); font-weight: 400; margin-top: 2px; }
-  .dev-modal-sub { margin: 0 0 14px; font-size: 13px; /* Уменьшено */ color: var(--text-muted); line-height: 1.45; font-weight: 400; }
+  .dev-modal-header h3 { margin: 0; font-size: 18px; color: var(--text-main); font-weight: 500; }
+  .dev-modal-header .dev-username { font-size: 12px; color: var(--accent); font-weight: 400; margin-top: 2px; }
+  .dev-modal-sub { margin: 0 0 14px; font-size: 13px; color: var(--text-muted); line-height: 1.45; font-weight: 400; }
 
   .dev-reasons { display: grid; gap: 8px; margin-bottom: 14px; }
   .dev-reason {
     display: flex; align-items: flex-start; gap: 10px; text-align: left;
     background: var(--input-bg); border: 2px solid transparent; border-radius: 12px;
     padding: 10px 12px; cursor: pointer; transition: all 0.2s;
-    font-size: 14px; /* Уменьшено */ color: var(--text-main); font-weight: 400; line-height: 1.3;
+    font-size: 14px; color: var(--text-main); font-weight: 400; line-height: 1.3;
   }
   .dev-reason:hover { border-color: var(--border-color); }
   .dev-reason.selected { border-color: var(--accent); background: var(--card-bg); box-shadow: 0 4px 15px var(--btn-shadow); }
   .dev-reason .dev-reason-ico {
     width: 24px; height: 24px; flex-shrink: 0; border-radius: 6px;
     background: var(--card-bg); color: var(--accent); display: flex; align-items: center;
-    justify-content: center; font-size: 12px; /* Уменьшено */ font-weight: 500;
+    justify-content: center; font-size: 12px; font-weight: 500;
     border: 1px solid var(--border-color);
   }
   .dev-reason.selected .dev-reason-ico { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .dev-reason small { display: block; font-weight: 400; color: var(--text-muted); font-size: 11px; /* Уменьшено */ margin-top: 2px; }
+  .dev-reason small { display: block; font-weight: 400; color: var(--text-muted); font-size: 11px; margin-top: 2px; }
 
   .dev-answer {
     display: none; margin-bottom: 12px; padding: 12px 14px;
     background: var(--input-bg); border-left: 3px solid var(--accent);
-    border-radius: 10px; font-size: 13px; /* Уменьшено */ color: var(--text-main); line-height: 1.5; font-weight: 400;
+    border-radius: 10px; font-size: 13px; color: var(--text-main); line-height: 1.5; font-weight: 400;
   }
   .dev-answer.show { display: block; }
   .dev-answer strong { color: var(--accent); font-weight: 500; }
 
   .dev-copy-note {
     display: none; background: rgba(46, 125, 50, 0.15); color: #4caf50; border-radius: 8px;
-    padding: 8px 10px; font-size: 12px; /* Уменьшено */ font-weight: 400; margin-bottom: 12px;
+    padding: 8px 10px; font-size: 12px; font-weight: 400; margin-bottom: 12px;
     text-align: center; border: 1px solid #4caf5033;
   }
   .dev-copy-note.show { display: block; }
 
   .dev-actions { display: flex; gap: 8px; }
-  .dev-actions .modal-btn { font-size: 14px; /* Уменьшено */ }
+  .dev-actions .modal-btn { font-size: 14px; }
   .dev-actions .modal-btn.telegram {
     background: var(--btn-gradient); color: #fff;
     box-shadow: 0 6px 18px var(--btn-shadow);
@@ -337,7 +304,14 @@
   </section>
 
   <div id="mainPage" class="hidden">
+    <!-- Волна точно как на первом фото -->
     <header class="header-wave">
+      <svg class="wave-svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
+        <!-- Темная волна сверху -->
+        <path fill="var(--wave-top)" d="M0,0 L1440,0 L1440,90 C1100,160 340,160 0,90 Z"></path>
+        <!-- Светлая волна (фон страницы) снизу -->
+        <path fill="var(--bg)" d="M0,110 C340,180 1100,180 1440,110 L1440,200 L0,200 Z"></path>
+      </svg>
       <div class="header-content">— Оплата проезда —</div>
     </header>
 
@@ -352,7 +326,6 @@
         Т/С: <span id="vehicleNumber">—</span>
       </div>
 
-      <!-- Canvas для четкого QR -->
       <div class="qr-container">
         <canvas id="qrCanvas" width="600" height="600" aria-label="QR-код"></canvas>
       </div>
@@ -361,12 +334,15 @@
         Действителен: <span id="timer" class="timer-value">00:00</span>
       </div>
 
+      <button id="confirmPayBtn" class="pay-btn black-btn">Оплата проезда</button>
+      
       <div id="status" class="status-badge">Оплата подтверждена</div>
 
-      <!-- Изменен текст кнопки на "Оплата проезда" -->
-      <button id="confirmPayBtn" class="pay-btn black-btn">Оплата проезда</button>
-      <button id="openGarageModalBtn" class="garage-link">Спросили т/с?</button>
-      <div><button id="devTriggerMain" class="dev-trigger">Написать разработчику</button></div>
+      <!-- Блок с кнопками для контролера (прижат к низу) -->
+      <div class="bottom-actions">
+        <button id="openGarageModalBtn" class="garage-link">Спросили т/с?</button>
+        <div><button id="devTriggerMain" class="dev-trigger">Написать разработчику</button></div>
+      </div>
     </main>
   </div>
 
@@ -736,4 +712,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 </body>
-</html>
+  </html>
