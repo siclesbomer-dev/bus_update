@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a0508">
 <title>Оплата проезда</title>
 <style>
   /* =========================================
@@ -24,9 +25,17 @@
     --input-bg: #f8f9fb;
     --modal-bg: #ffffff;
     --shadow: 0 10px 40px rgba(0,0,0,0.06);
+    --start-bg-1: #2a0a0e;
+    --start-bg-2: #140406;
+    --start-glow: #ff4d4d;
+    --start-glow-soft: rgba(255, 77, 77, 0.55);
   }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
   
   body {
     margin: 0;
@@ -36,9 +45,180 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     font-weight: 400;
+    touch-action: manipulation;
   }
 
-  /* Шапка (Плавная волна как на фото) */
+  button, .route-btn, .type-btn, .garage-link, .dev-trigger, .back-link {
+    touch-action: manipulation;
+  }
+
+  /* =========================================
+     СТАРТОВЫЙ ЭКРАН
+     ========================================= */
+  .start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 35%, #3a0d13 0%, var(--start-bg-1) 45%, var(--start-bg-2) 100%);
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+    overflow: hidden;
+  }
+  .start-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 55%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+  }
+  .start-screen.leaving {
+    opacity: 0;
+    transform: scale(0.98);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .start-card {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    padding: 34px 26px 28px;
+    border-radius: 26px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.45),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    text-align: center;
+    color: #fff;
+  }
+  .start-title {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    margin: 0 0 6px;
+    color: #fff;
+  }
+  .start-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin: 0 0 26px;
+    line-height: 1.45;
+  }
+
+  .hold-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .hold-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .hold-ring svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .hold-ring .ring-bg {
+    fill: none;
+    stroke: rgba(255,255,255,0.12);
+    stroke-width: 3;
+  }
+  .hold-ring .ring-progress {
+    fill: none;
+    stroke: var(--start-glow);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    filter: drop-shadow(0 0 6px var(--start-glow-soft));
+    transition: stroke-dashoffset 0.05s linear;
+  }
+
+  .hold-btn {
+    position: relative;
+    z-index: 2;
+    width: 86%;
+    min-height: 56px;
+    border: 0;
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    color: #fff;
+    background: linear-gradient(180deg, #ff5c5c, #c8283c);
+    cursor: pointer;
+    box-shadow:
+      0 0 22px rgba(255,77,77,0.55),
+      0 0 46px rgba(255,77,77,0.28),
+      0 8px 22px rgba(0,0,0,0.45);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    animation: pulseGlow 2.4s ease-in-out infinite;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .hold-btn:active {
+    transform: scale(0.97);
+  }
+  .hold-btn.holding {
+    animation: none;
+    box-shadow:
+      0 0 28px rgba(255,77,77,0.85),
+      0 0 60px rgba(255,77,77,0.45),
+      0 8px 22px rgba(0,0,0,0.45);
+  }
+  .hold-btn.done {
+    animation: none;
+    background: linear-gradient(180deg, #ff8a8a, #ff4d4d);
+    box-shadow:
+      0 0 40px rgba(255,77,77,1),
+      0 0 80px rgba(255,77,77,0.6);
+    transform: scale(1.02);
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow:
+        0 0 18px rgba(255,77,77,0.45),
+        0 0 40px rgba(255,77,77,0.22),
+        0 8px 22px rgba(0,0,0,0.45);
+    }
+    50% {
+      box-shadow:
+        0 0 28px rgba(255,77,77,0.75),
+        0 0 60px rgba(255,77,77,0.4),
+        0 8px 22px rgba(0,0,0,0.45);
+    }
+  }
+
+  .hold-hint {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+    margin: 0;
+    min-height: 18px;
+    letter-spacing: 0.2px;
+  }
+  .hold-hint.active { color: var(--start-glow); }
+  .hold-hint.done { color: #ff8a8a; }
+
+  /* =========================================
+     ШАПКА С ВОЛНОЙ
+     ========================================= */
   .header-wave {
     position: relative; 
     height: 180px; 
@@ -53,18 +233,63 @@
     height: 100%;
     display: block;
   }
+  .wave-layer-top {
+    animation: waveShift 7s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+  .wave-layer-bg {
+    animation: waveShiftReverse 7s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+  @keyframes waveShift {
+    0%   { transform: translateX(-18px); }
+    100% { transform: translateX(18px); }
+  }
+  @keyframes waveShiftReverse {
+    0%   { transform: translateX(18px); }
+    100% { transform: translateX(-18px); }
+  }
+
   .header-content {
     position: relative; z-index: 2; text-align: center; color: #fff;
     font-size: 18px; font-weight: 400; padding-top: 75px; letter-spacing: 0.5px;
   }
+  .header-back {
+    position: absolute;
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    left: 12px;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .header-back:active {
+    background: rgba(255,255,255,0.28);
+    transform: scale(0.94);
+  }
 
-  /* Основной контент */
+  /* =========================================
+     ОСНОВНОЙ КОНТЕНТ
+     ========================================= */
   .main-container {
     padding: 0 20px 30px; max-width: 440px; margin: -30px auto 0;
     position: relative; z-index: 10; text-align: center;
     display: flex;
     flex-direction: column;
     min-height: calc(100vh - 180px);
+    min-height: calc(100dvh - 180px);
   }
   
   .qr-logo {
@@ -84,7 +309,6 @@
   .info-block { font-size: 15px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; font-weight: 400; }
   .info-block span { color: var(--text-main); font-weight: 400; }
 
-  /* Контейнер для QR */
   .qr-container {
     margin: 0 auto 20px; width: 260px; height: 260px; 
     background: transparent; padding: 0; box-shadow: none; 
@@ -106,10 +330,10 @@
     background: var(--btn-gradient); cursor: pointer;
     box-shadow: 0 6px 20px var(--btn-shadow);
     margin-bottom: 20px; transition: transform 0.2s, opacity 0.2s;
+    min-height: 52px;
   }
   .pay-btn:active { transform: scale(0.98); opacity: 0.8; }
 
-  /* Черная кнопка */
   .pay-btn.black-btn {
     background: #000000;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
@@ -123,7 +347,6 @@
     align-self: center;
   }
 
-  /* Нижний блок для контролера (прижат к низу) */
   .bottom-actions {
     margin-top: auto; 
     padding-top: 30px;
@@ -137,9 +360,13 @@
   .progress-bar { width: 0%; height: 100%; background: var(--btn-gradient); transition: width .08s linear; }
   .progress-text { margin-top: 10px; font-size: 13px; color: var(--text-muted); font-weight: 400; }
 
-  /* Экраны */
+  /* =========================================
+     ЭКРАНЫ
+     ========================================= */
   .selector-screen, .demo-screen {
-    min-height: 100vh; background: var(--bg); display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg); display: flex;
     align-items: center; justify-content: center; padding: 24px;
   }
   .selector-card, .demo-card {
@@ -152,29 +379,45 @@
 
   .type-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
   .type-btn, .route-btn {
-    border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 10px; 
+    border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 10px; 
     font-size: 15px; cursor: pointer; background: var(--input-bg); color: var(--text-main); font-weight: 400;
     transition: all 0.2s;
+    min-height: 48px;
   }
   .type-btn:active, .route-btn:active { opacity: 0.7; transform: scale(0.97); }
   .type-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 15px var(--btn-shadow); }
+  .route-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 15px var(--btn-shadow); }
   .route-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .route-btn { font-size: 14px; padding: 12px 8px; }
+  .route-btn { font-size: 14px; padding: 13px 8px; }
   .hidden { display: none !important; }
 
   .result-title { font-size: 24px; line-height: 1.1; font-weight: 500; margin: 0 0 12px; color: var(--text-main); }
   .result-subtitle { color: var(--text-muted); margin-bottom: 24px; font-size: 15px; font-weight: 400; }
 
-  /* Модальные окна */
+  /* Плавное появление главного экрана (2.1) */
+  .page-enter {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .page-enter.page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  /* =========================================
+     МОДАЛЬНЫЕ ОКНА
+     ========================================= */
   .modal-overlay {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center;
     z-index: 1000; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    padding: 16px;
   }
   .modal-overlay.open { display: flex; }
   .modal-card {
     background: var(--modal-bg); border: 1px solid var(--border-color);
-    border-radius: 20px; padding: 24px; width: 90%; max-width: 320px;
+    border-radius: 20px; padding: 24px; width: 100%; max-width: 320px;
     text-align: center; box-shadow: var(--shadow);
   }
   .modal-card h3 { margin: 0 0 10px; font-size: 18px; color: var(--text-main); font-weight: 500; }
@@ -186,30 +429,30 @@
   }
   .modal-input:focus { border-color: var(--accent); }
   .modal-actions { display: flex; gap: 10px; }
-  .modal-btn { flex: 1; padding: 12px; border: none; border-radius: 12px; font-size: 15px; font-weight: 400; cursor: pointer; transition: 0.2s; }
+  .modal-btn { flex: 1; padding: 13px; border: none; border-radius: 12px; font-size: 15px; font-weight: 400; cursor: pointer; transition: 0.2s; min-height: 48px; }
   .modal-btn:active { opacity: 0.7; transform: scale(0.97); }
   .modal-btn.cancel { background: var(--input-bg); color: var(--text-muted); border: 1px solid var(--border-color); }
   .modal-btn.save { background: var(--btn-gradient); color: #fff; }
   .modal-error { color: #ff4d4d; font-size: 12px; margin-bottom: 10px; min-height: 16px; font-weight: 400; }
 
-  .garage-link {
+  .garage-link, .back-link {
     display: inline-block; font-size: 13px; color: var(--text-muted);
-    background: none; border: none; text-decoration: underline; cursor: pointer; padding: 8px;
+    background: none; border: none; text-decoration: underline; cursor: pointer; padding: 10px;
     transition: 0.2s; font-weight: 400; opacity: 0.6;
   }
-  .garage-link:hover { color: var(--accent); opacity: 1; }
+  .garage-link:hover, .back-link:hover { color: var(--accent); opacity: 1; }
+  .garage-link:active, .back-link:active { opacity: 1; }
 
-  /* Блок «Написать разработчику» */
   .dev-trigger {
     display: inline-block; font-size: 13px; color: var(--text-muted);
-    background: none; border: none; text-decoration: underline; cursor: pointer; padding: 8px;
+    background: none; border: none; text-decoration: underline; cursor: pointer; padding: 10px;
     transition: 0.2s; font-weight: 400; opacity: 0.6;
   }
   .dev-trigger:hover { color: var(--accent); opacity: 1; }
 
   .dev-modal-card {
     background: var(--modal-bg); border: 1px solid var(--border-color);
-    border-radius: 22px; padding: 24px 20px 20px; width: 92%; max-width: 380px;
+    border-radius: 22px; padding: 24px 20px 20px; width: 100%; max-width: 380px;
     text-align: left; box-shadow: var(--shadow); max-height: 90vh; overflow-y: auto;
   }
   .dev-modal-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
@@ -228,8 +471,9 @@
   .dev-reason {
     display: flex; align-items: flex-start; gap: 10px; text-align: left;
     background: var(--input-bg); border: 2px solid transparent; border-radius: 12px;
-    padding: 10px 12px; cursor: pointer; transition: all 0.2s;
+    padding: 12px 12px; cursor: pointer; transition: all 0.2s;
     font-size: 14px; color: var(--text-main); font-weight: 400; line-height: 1.3;
+    min-height: 48px;
   }
   .dev-reason:hover { border-color: var(--border-color); }
   .dev-reason.selected { border-color: var(--accent); background: var(--card-bg); box-shadow: 0 4px 15px var(--btn-shadow); }
@@ -264,11 +508,47 @@
     box-shadow: 0 6px 18px var(--btn-shadow);
   }
   .dev-actions .modal-btn.telegram:disabled { opacity: .5; box-shadow: none; cursor: default; }
+
+  /* =========================================
+     REDUCED MOTION
+     ========================================= */
+  @media (prefers-reduced-motion: reduce) {
+    .hold-btn { animation: none; }
+    .wave-layer-top, .wave-layer-bg { animation: none; }
+    .page-enter { opacity: 1; transform: none; }
+    .page-enter.page-enter-active { transition: none; }
+    .start-screen { transition: opacity 0.2s ease; }
+  }
 </style>
 </head>
 <body>
 
-  <section id="demoScreen" class="demo-screen">
+  <!-- =========================================
+       СТАРТОВЫЙ ЭКРАН
+       ========================================= -->
+  <section id="startScreen" class="start-screen" aria-label="Стартовый экран">
+    <div class="start-card">
+      <h2 class="start-title">Оплата проезда</h2>
+      <p class="start-sub">Нажмите и удерживайте кнопку, чтобы начать</p>
+
+      <div class="hold-wrap">
+        <div class="hold-ring" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <rect class="ring-bg" x="2" y="2" width="96" height="96" rx="16" ry="16"></rect>
+            <rect class="ring-progress" id="ringProgress" x="2" y="2" width="96" height="96" rx="16" ry="16" pathLength="100"></rect>
+          </svg>
+        </div>
+        <button id="holdBtn" class="hold-btn" type="button">Начать</button>
+      </div>
+
+      <p id="holdHint" class="hold-hint">Зажмите и удерживайте 2 секунды</p>
+    </div>
+  </section>
+
+  <!-- =========================================
+       ДЕМО-ЭКРАН
+       ========================================= -->
+  <section id="demoScreen" class="demo-screen hidden">
     <div class="demo-card">
       <h2>Оплата проезда</h2>
       <p>Нажмите кнопку ниже, чтобы запустить оплату проезда</p>
@@ -283,6 +563,9 @@
     </div>
   </section>
 
+  <!-- =========================================
+       РЕЗУЛЬТАТ
+       ========================================= -->
   <section id="resultScreen" class="demo-screen result-screen hidden">
     <div class="demo-card">
       <div class="result-title">Процесс<br>выполнен</div>
@@ -290,6 +573,9 @@
     </div>
   </section>
 
+  <!-- =========================================
+       ВЫБОР ТРАНСПОРТА
+       ========================================= -->
   <section id="selectorScreen" class="selector-screen hidden">
     <div class="selector-card">
       <h2>Выберите транспорт</h2>
@@ -303,15 +589,16 @@
     </div>
   </section>
 
+  <!-- =========================================
+       ГЛАВНЫЙ ЭКРАН
+       ========================================= -->
   <div id="mainPage" class="hidden">
-    <!-- Идеальная волна (плавная дуга) -->
     <header class="header-wave">
       <svg class="wave-svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
-        <!-- Темный слой -->
-        <path fill="var(--wave-top)" d="M0,0 L1440,0 L1440,80 Q720,160 0,80 Z"></path>
-        <!-- Светлый слой (фон) -->
-        <path fill="var(--bg)" d="M0,100 Q720,180 1440,100 L1440,200 L0,200 Z"></path>
+        <path class="wave-layer-top" fill="var(--wave-top)" d="M0,0 L1440,0 L1440,80 Q720,160 0,80 Z"></path>
+        <path class="wave-layer-bg" fill="var(--bg)" d="M0,100 Q720,180 1440,100 L1440,200 L0,200 Z"></path>
       </svg>
+      <button id="headerBackBtn" class="header-back" type="button" aria-label="Назад к выбору маршрута">←</button>
       <div class="header-content">— Оплата проезда —</div>
     </header>
 
@@ -338,14 +625,17 @@
       
       <div id="status" class="status-badge">Оплата подтверждена</div>
 
-      <!-- Блок с кнопками для контролера (прижат к низу) -->
       <div class="bottom-actions">
+        <button id="backToSelectorBtn" class="back-link">← Выбрать другой маршрут</button>
         <button id="openGarageModalBtn" class="garage-link">Спросили т/с?</button>
         <div><button id="devTriggerMain" class="dev-trigger">Написать разработчику</button></div>
       </div>
     </main>
   </div>
 
+  <!-- =========================================
+       МОДАЛКА Т/С
+       ========================================= -->
   <div id="garageModal" class="modal-overlay">
     <div class="modal-card">
       <h3>Т/С (Гаражный номер)</h3>
@@ -359,6 +649,9 @@
     </div>
   </div>
 
+  <!-- =========================================
+       МОДАЛКА РАЗРАБОТЧИКУ
+       ========================================= -->
   <div id="devModal" class="modal-overlay">
     <div class="dev-modal-card">
       <div class="dev-modal-header">
@@ -415,9 +708,99 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  
-  // === ОСНОВНАЯ ЛОГИКА ===
-  const demoScreen     = document.getElementById('demoScreen');
+
+  // ========================
+  // СТАРТОВЫЙ ЭКРАН (удержание 2 сек)
+  // ========================
+  const startScreen  = document.getElementById('startScreen');
+  const holdBtn      = document.getElementById('holdBtn');
+  const holdHint     = document.getElementById('holdHint');
+  const ringProgress = document.getElementById('ringProgress');
+  const demoScreen   = document.getElementById('demoScreen');
+
+  const HOLD_DURATION = 2000;
+  let holdStart = 0;
+  let holdRaf = null;
+  let holdDone = false;
+
+  function setRing(progress) {
+    // progress 0..1
+    const offset = 100 - progress * 100;
+    ringProgress.style.strokeDashoffset = offset.toFixed(2);
+  }
+
+  function beginHold(e) {
+    if (holdDone) return;
+    if (e && e.cancelable) e.preventDefault();
+    holdBtn.classList.add('holding');
+    holdHint.textContent = 'Держите…';
+    holdHint.classList.remove('done');
+    holdHint.classList.add('active');
+    holdStart = performance.now();
+    if (navigator.vibrate) { try { navigator.vibrate(10); } catch(_) {} }
+    holdRaf = requestAnimationFrame(stepHold);
+  }
+
+  function stepHold(now) {
+    if (!holdStart) return;
+    const elapsed = now - holdStart;
+    const progress = Math.min(1, elapsed / HOLD_DURATION);
+    setRing(progress);
+    if (progress >= 1) {
+      finishHold();
+      return;
+    }
+    holdRaf = requestAnimationFrame(stepHold);
+  }
+
+  function cancelHold() {
+    if (holdDone) return;
+    holdStart = 0;
+    if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = null; }
+    holdBtn.classList.remove('holding');
+    // плавный сброс кольца
+    setRing(0);
+    holdHint.textContent = 'Зажмите и удерживайте 2 секунды';
+    holdHint.classList.remove('active', 'done');
+  }
+
+  function finishHold() {
+    holdDone = true;
+    holdStart = 0;
+    if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = null; }
+    setRing(1);
+    holdBtn.classList.remove('holding');
+    holdBtn.classList.add('done');
+    holdBtn.textContent = 'Готово';
+    holdHint.textContent = 'Готово';
+    holdHint.classList.remove('active');
+    holdHint.classList.add('done');
+    if (navigator.vibrate) { try { navigator.vibrate(30); } catch(_) {} }
+
+    setTimeout(() => {
+      startScreen.classList.add('leaving');
+      // показываем демо-экран с плавным появлением
+      setTimeout(() => {
+        startScreen.style.display = 'none';
+        demoScreen.classList.remove('hidden');
+        demoScreen.classList.add('page-enter');
+        requestAnimationFrame(() => {
+          demoScreen.classList.add('page-enter-active');
+          setTimeout(() => demoScreen.classList.remove('page-enter', 'page-enter-active'), 450);
+        });
+      }, 380);
+    }, 220);
+  }
+
+  holdBtn.addEventListener('pointerdown', beginHold);
+  holdBtn.addEventListener('pointerup', cancelHold);
+  holdBtn.addEventListener('pointercancel', cancelHold);
+  holdBtn.addEventListener('pointerleave', cancelHold);
+  holdBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // ========================
+  // ОСНОВНАЯ ЛОГИКА
+  // ========================
   const resultScreen   = document.getElementById('resultScreen');
   const selectorScreen = document.getElementById('selectorScreen');
   const mainPage       = document.getElementById('mainPage');
@@ -440,6 +823,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalGarageError   = document.getElementById('modalGarageError');
   const modalCancelBtn     = document.getElementById('modalCancelBtn');
   const modalSaveBtn       = document.getElementById('modalSaveBtn');
+
+  const headerBackBtn      = document.getElementById('headerBackBtn');
+  const backToSelectorBtn  = document.getElementById('backToSelectorBtn');
+
+  let currentType = null;
+  let currentRoute = null;
 
   payButton.addEventListener('click', () => {
     payButton.disabled = true;
@@ -471,39 +860,75 @@ document.addEventListener('DOMContentLoaded', () => {
   const transportRoutes = { bus: ['18', '1', '10', '27', '5', '33', '29', '11', '30'], trolleybus: ['3', '6', '4', '10'] };
   const typeLabels = { bus: 'Автобус', trolleybus: 'Троллейбус' };
 
+  function showSelector() {
+    // остановить таймер
+    if (timerInterval) clearInterval(timerInterval);
+    // скрыть главный
+    mainPage.classList.add('hidden');
+    // показать выбор
+    selectorScreen.classList.remove('hidden');
+    // если был выбран тип — подсветить и показать маршруты с активным
+    if (currentType) {
+      typeButtons.forEach(b => {
+        b.classList.toggle('active', b.dataset.type === currentType);
+      });
+      renderRoutes(currentType);
+    }
+  }
+
+  function renderRoutes(type) {
+    routeButtons.innerHTML = '';
+    transportRoutes[type].forEach(number => {
+      const routeButton = document.createElement('button');
+      routeButton.className = 'route-btn';
+      routeButton.textContent = typeLabels[type] + ' ' + number;
+      if (currentRoute && currentRoute.type === type && currentRoute.number === number) {
+        routeButton.classList.add('active');
+      }
+      routeButton.addEventListener('click', () => {
+        currentRoute = { type, number };
+        routeTitle.textContent = typeLabels[type] + ' №' + number;
+
+        vehicleNumber.textContent = '—';
+        openGarageModalBtn.textContent = 'Спросили т/с?';
+
+        selectorScreen.classList.add('hidden');
+        mainPage.classList.remove('hidden');
+
+        statusBadge.style.display = 'none';
+        confirmPayBtn.style.display = 'block';
+        confirmPayBtn.disabled = false;
+        confirmPayBtn.style.opacity = '1';
+        
+        document.getElementById('payDate').textContent = formatMoscowDate(nowMoscow());
+        drawQR();
+        startTimer();
+
+        // плавное появление главного (2.1)
+        mainPage.classList.add('page-enter');
+        requestAnimationFrame(() => {
+          mainPage.classList.add('page-enter-active');
+          setTimeout(() => mainPage.classList.remove('page-enter', 'page-enter-active'), 450);
+        });
+      });
+      routeButtons.appendChild(routeButton);
+    });
+    routeButtons.classList.remove('hidden');
+  }
+
   typeButtons.forEach(button => {
     button.addEventListener('click', () => {
       typeButtons.forEach(b => b.classList.remove('active'));
       button.classList.add('active');
-      const type = button.dataset.type;
-      routeButtons.innerHTML = '';
-      transportRoutes[type].forEach(number => {
-        const routeButton = document.createElement('button');
-        routeButton.className = 'route-btn';
-        routeButton.textContent = typeLabels[type] + ' ' + number;
-        routeButton.addEventListener('click', () => {
-          routeTitle.textContent = typeLabels[type] + ' №' + number;
-
-          vehicleNumber.textContent = '—';
-          openGarageModalBtn.textContent = 'Спросили т/с?';
-
-          selectorScreen.classList.add('hidden');
-          mainPage.classList.remove('hidden');
-
-          statusBadge.style.display = 'none';
-          confirmPayBtn.style.display = 'block';
-          confirmPayBtn.disabled = false;
-          confirmPayBtn.style.opacity = '1';
-          
-          document.getElementById('payDate').textContent = formatMoscowDate(nowMoscow());
-          drawQR();
-          startTimer();
-        });
-        routeButtons.appendChild(routeButton);
-      });
-      routeButtons.classList.remove('hidden');
+      currentType = button.dataset.type;
+      // при смене типа сбрасываем активный маршрут
+      if (currentRoute && currentRoute.type !== currentType) currentRoute = null;
+      renderRoutes(currentType);
     });
   });
+
+  headerBackBtn.addEventListener('click', showSelector);
+  backToSelectorBtn.addEventListener('click', showSelector);
 
   openGarageModalBtn.addEventListener('click', () => {
     garageModal.classList.add('open');
