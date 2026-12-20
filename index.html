@@ -13,17 +13,22 @@
     --card-bg: #ffffff;
     --text-main: #2c3e50;
     --text-muted: #667;
-    /* Алый акцент */
-    --accent: #e03a3a;
-    --accent-2: #c8283c;
-    --btn-gradient: linear-gradient(90deg, #ff5c5c, #c8283c);
-    --btn-shadow: rgba(255, 77, 77, 0.35);
-    --header-bg: #c8283c;
-    --wave-top: #8e1a26;
+    /* Оригинальная синяя палитра (для чека / главного экрана) */
+    --accent: #0288d1;
+    --btn-gradient: linear-gradient(90deg, #29b6f6, #0288d1);
+    --btn-shadow: rgba(41, 182, 246, 0.3);
+    --header-bg: #1a9be8;
+    --wave-top: #0c75b8;
     --border-color: #e0e0e0;
     --input-bg: #f8f9fb;
     --modal-bg: #ffffff;
     --shadow: 0 10px 40px rgba(0,0,0,0.06);
+    /* Алый (для всего, кроме главного экрана с чеком) */
+    --red: #e03a3a;
+    --red-2: #c8283c;
+    --red-gradient: linear-gradient(90deg, #ff5c5c, #c8283c);
+    --red-shadow: rgba(255, 77, 77, 0.35);
+    /* Стартовый экран */
     --start-bg-1: #2a0a0e;
     --start-bg-2: #140406;
     --start-glow: #ff4d4d;
@@ -52,7 +57,7 @@
   }
 
   /* =========================================
-     СТАРТОВЫЙ ЭКРАН
+     СТАРТОВЫЙ ЭКРАН (алый)
      ========================================= */
   .start-screen {
     position: fixed;
@@ -214,7 +219,7 @@
   .hold-hint.done { color: #ff8a8a; }
 
   /* =========================================
-     ШАПКА С ВОЛНОЙ
+     ШАПКА С ВОЛНОЙ (главный экран — ОРИГИНАЛ, синий)
      ========================================= */
   .header-wave {
     position: relative; 
@@ -260,7 +265,7 @@
     height: 44px;
     border: 0;
     border-radius: 12px;
-    background: rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.14);
     color: #fff;
     font-size: 22px;
     line-height: 1;
@@ -273,12 +278,12 @@
     transition: background 0.2s ease, transform 0.15s ease;
   }
   .header-back:active {
-    background: rgba(255,255,255,0.34);
+    background: rgba(255,255,255,0.28);
     transform: scale(0.94);
   }
 
   /* =========================================
-     ОСНОВНОЙ КОНТЕНТ
+     ОСНОВНОЙ КОНТЕНТ (главный экран — ОРИГИНАЛ)
      ========================================= */
   .main-container {
     padding: 0 20px 30px; max-width: 440px; margin: -30px auto 0;
@@ -289,38 +294,34 @@
     min-height: calc(100dvh - 180px);
   }
   
-  /* Чек — бело-чёрный */
   .qr-logo {
-    width: 70px; height: 70px; background: #ffffff; border-radius: 16px;
+    width: 70px; height: 70px; background: var(--card-bg); border-radius: 16px;
     margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;
     box-shadow: var(--shadow); overflow: hidden;
-    border: 1px solid #e6e6e6;
   }
   .qr-logo-inner {
-    width: 62px; height: 62px; background: #111111;
+    width: 62px; height: 62px; background: var(--btn-gradient);
     border-radius: 12px; display: flex; align-items: center; justify-content: center;
-    font-size: 26px; font-weight: 500; color: #ffffff; letter-spacing: -2px;
+    font-size: 26px; font-weight: 500; color: #fff; letter-spacing: -2px;
   }
 
-  .route-title { font-size: 20px; font-weight: 500; color: #111111; margin-bottom: 8px; }
-  .price { font-size: 36px; font-weight: 400; margin: 0 0 15px; letter-spacing: -0.5px; color: #111111; }
+  .route-title { font-size: 20px; font-weight: 500; color: var(--text-main); margin-bottom: 8px; }
+  .price { font-size: 36px; font-weight: 400; margin: 0 0 15px; letter-spacing: -0.5px; color: var(--text-main); }
 
-  .info-block { font-size: 15px; color: #555555; line-height: 1.5; margin-bottom: 20px; font-weight: 400; }
-  .info-block span { color: #111111; font-weight: 400; }
+  .info-block { font-size: 15px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; font-weight: 400; }
+  .info-block span { color: var(--text-main); font-weight: 400; }
 
   .qr-container {
     margin: 0 auto 20px; width: 260px; height: 260px; 
-    background: #ffffff; padding: 0; box-shadow: none; 
+    background: transparent; padding: 0; box-shadow: none; 
     display: flex; align-items: center; justify-content: center;
-    border: 1px solid #e6e6e6;
-    border-radius: 12px;
   }
   .qr-container canvas { display: block; width: 100%; height: 100%; border-radius: 0; }
 
   .timer-container {
-    display: inline-block; background: #fff5f5; border-radius: 10px;
-    padding: 6px 18px; margin-bottom: 20px; color: #a33; 
-    font-size: 13px; font-weight: 400; border: 1px solid #f3c9c9;
+    display: inline-block; background: var(--input-bg); border-radius: 10px;
+    padding: 6px 18px; margin-bottom: 20px; color: var(--text-muted); 
+    font-size: 13px; font-weight: 400; border: 1px solid var(--border-color);
     align-self: center;
   }
   .timer-value { font-size: 16px; font-weight: 400; color: var(--accent); letter-spacing: 1px; font-variant-numeric: tabular-nums; }
@@ -336,15 +337,15 @@
   .pay-btn:active { transform: scale(0.98); opacity: 0.8; }
 
   .pay-btn.black-btn {
-    background: var(--btn-gradient);
-    box-shadow: 0 6px 20px var(--btn-shadow);
+    background: #000000;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
   }
-  .pay-btn.black-btn:active { opacity: 0.8; }
+  .pay-btn.black-btn:active { opacity: 0.7; }
 
   .status-badge {
-    display: none; background: rgba(200, 40, 60, 0.12); color: #c8283c;
+    display: none; background: rgba(46, 125, 50, 0.15); color: #2e7d32;
     padding: 8px 14px; border-radius: 8px; font-weight: 400;
-    font-size: 14px; margin-bottom: 15px; border: 1px solid rgba(200,40,60,0.3);
+    font-size: 14px; margin-bottom: 15px; border: 1px solid #2e7d3233;
     align-self: center;
   }
 
@@ -357,12 +358,12 @@
   }
 
   .progress-wrap { display: none; margin-top: 20px; }
-  .progress-track { height: 6px; background: #fff5f5; border-radius: 3px; overflow: hidden; border: 1px solid #f3c9c9; }
+  .progress-track { height: 6px; background: var(--input-bg); border-radius: 3px; overflow: hidden; border: 1px solid var(--border-color); }
   .progress-bar { width: 0%; height: 100%; background: var(--btn-gradient); transition: width .08s linear; }
-  .progress-text { margin-top: 10px; font-size: 13px; color: #a33; font-weight: 400; }
+  .progress-text { margin-top: 10px; font-size: 13px; color: var(--text-muted); font-weight: 400; }
 
   /* =========================================
-     ЭКРАНЫ
+     ЭКРАНЫ (демо, результат, выбор — АЛЫЕ акценты)
      ========================================= */
   .selector-screen, .demo-screen {
     min-height: 100vh;
@@ -378,6 +379,12 @@
   .selector-card h2, .demo-card h2 { margin: 0 0 20px; font-size: 20px; font-weight: 500; color: #111111; }
   .selector-card p, .demo-card p { margin: 0 0 20px; color: var(--text-muted); font-size: 14px; font-weight: 400; }
 
+  /* Кнопка «Оплатить» на демо-экране — алая */
+  #payButton {
+    background: var(--red-gradient);
+    box-shadow: 0 6px 20px var(--red-shadow);
+  }
+
   .type-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
   .type-btn, .route-btn {
     border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 10px; 
@@ -387,13 +394,13 @@
     min-height: 48px;
   }
   .type-btn:active, .route-btn:active { opacity: 0.7; transform: scale(0.97); }
-  .type-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 15px var(--btn-shadow); }
-  .route-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 15px var(--btn-shadow); }
+  .type-btn.active { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 4px 15px var(--red-shadow); }
+  .route-btn.active { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 4px 15px var(--red-shadow); }
   .route-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .route-btn { font-size: 14px; padding: 13px 8px; }
   .hidden { display: none !important; }
 
-  .result-title { font-size: 24px; line-height: 1.1; font-weight: 500; margin: 0 0 12px; color: var(--accent); }
+  .result-title { font-size: 24px; line-height: 1.1; font-weight: 500; margin: 0 0 12px; color: var(--red); }
   .result-subtitle { color: var(--text-muted); margin-bottom: 24px; font-size: 15px; font-weight: 400; }
 
   .page-enter {
@@ -407,7 +414,7 @@
   }
 
   /* =========================================
-     МОДАЛЬНЫЕ ОКНА
+     МОДАЛЬНЫЕ ОКНА (АЛЫЕ акценты)
      ========================================= */
   .modal-overlay {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -428,28 +435,36 @@
     outline: none; margin-bottom: 16px; letter-spacing: 1px; text-align: center; background: var(--input-bg);
     color: var(--text-main); transition: border-color 0.2s; font-weight: 400;
   }
-  .modal-input:focus { border-color: var(--accent); }
+  .modal-input:focus { border-color: var(--red); }
   .modal-actions { display: flex; gap: 10px; }
   .modal-btn { flex: 1; padding: 13px; border: none; border-radius: 12px; font-size: 15px; font-weight: 400; cursor: pointer; transition: 0.2s; min-height: 48px; }
   .modal-btn:active { opacity: 0.7; transform: scale(0.97); }
   .modal-btn.cancel { background: var(--input-bg); color: var(--text-muted); border: 1px solid var(--border-color); }
-  .modal-btn.save { background: var(--btn-gradient); color: #fff; box-shadow: 0 6px 18px var(--btn-shadow); }
-  .modal-error { color: var(--accent); font-size: 12px; margin-bottom: 10px; min-height: 16px; font-weight: 400; }
+  .modal-btn.save { background: var(--red-gradient); color: #fff; box-shadow: 0 6px 18px var(--red-shadow); }
+  .modal-error { color: var(--red); font-size: 12px; margin-bottom: 10px; min-height: 16px; font-weight: 400; }
 
+  /* Ссылки на главном экране — оригинальные (серые, при наведении синие) */
   .garage-link {
-    display: inline-block; font-size: 13px; color: var(--accent);
+    display: inline-block; font-size: 13px; color: var(--text-muted);
     background: none; border: none; text-decoration: underline; cursor: pointer; padding: 10px;
-    transition: 0.2s; font-weight: 400; opacity: 0.85;
+    transition: 0.2s; font-weight: 400; opacity: 0.6;
   }
-  .garage-link:hover { opacity: 1; }
+  .garage-link:hover { color: var(--accent); opacity: 1; }
   .garage-link:active { opacity: 1; }
 
   .dev-trigger {
-    display: inline-block; font-size: 13px; color: var(--accent);
+    display: inline-block; font-size: 13px; color: var(--text-muted);
     background: none; border: none; text-decoration: underline; cursor: pointer; padding: 10px;
-    transition: 0.2s; font-weight: 400; opacity: 0.85;
+    transition: 0.2s; font-weight: 400; opacity: 0.6;
   }
-  .dev-trigger:hover { opacity: 1; }
+  .dev-trigger:hover { color: var(--accent); opacity: 1; }
+
+  /* На демо и селекторе ссылка разработчику — алая */
+  #devTriggerDemo, #devTriggerSelector {
+    color: var(--red);
+    opacity: 0.85;
+  }
+  #devTriggerDemo:hover, #devTriggerSelector:hover { color: var(--red-2); opacity: 1; }
 
   .dev-modal-card {
     background: var(--modal-bg); border: 1px solid var(--border-color);
@@ -459,13 +474,13 @@
   .dev-modal-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
   .dev-avatar {
     width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-    background: var(--btn-gradient);
+    background: var(--red-gradient);
     display: flex; align-items: center; justify-content: center;
     color: #fff; font-weight: 500; font-size: 18px; letter-spacing: -1px;
-    box-shadow: 0 4px 10px var(--btn-shadow);
+    box-shadow: 0 4px 10px var(--red-shadow);
   }
   .dev-modal-header h3 { margin: 0; font-size: 18px; color: #111111; font-weight: 500; }
-  .dev-modal-header .dev-username { font-size: 12px; color: var(--accent); font-weight: 400; margin-top: 2px; }
+  .dev-modal-header .dev-username { font-size: 12px; color: var(--red); font-weight: 400; margin-top: 2px; }
   .dev-modal-sub { margin: 0 0 14px; font-size: 13px; color: var(--text-muted); line-height: 1.45; font-weight: 400; }
 
   .dev-reasons { display: grid; gap: 8px; margin-bottom: 14px; }
@@ -477,26 +492,26 @@
     min-height: 48px;
   }
   .dev-reason:hover { border-color: var(--border-color); }
-  .dev-reason.selected { border-color: var(--accent); background: var(--card-bg); box-shadow: 0 4px 15px var(--btn-shadow); }
+  .dev-reason.selected { border-color: var(--red); background: var(--card-bg); box-shadow: 0 4px 15px var(--red-shadow); }
   .dev-reason .dev-reason-ico {
     width: 24px; height: 24px; flex-shrink: 0; border-radius: 6px;
-    background: var(--card-bg); color: var(--accent); display: flex; align-items: center;
+    background: var(--card-bg); color: var(--red); display: flex; align-items: center;
     justify-content: center; font-size: 12px; font-weight: 500;
     border: 1px solid var(--border-color);
   }
-  .dev-reason.selected .dev-reason-ico { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .dev-reason.selected .dev-reason-ico { background: var(--red); color: #fff; border-color: var(--red); }
   .dev-reason small { display: block; font-weight: 400; color: var(--text-muted); font-size: 11px; margin-top: 2px; }
 
   .dev-answer {
     display: none; margin-bottom: 12px; padding: 12px 14px;
-    background: #fff5f5; border-left: 3px solid var(--accent);
+    background: #fff5f5; border-left: 3px solid var(--red);
     border-radius: 10px; font-size: 13px; color: var(--text-main); line-height: 1.5; font-weight: 400;
   }
   .dev-answer.show { display: block; }
-  .dev-answer strong { color: var(--accent); font-weight: 500; }
+  .dev-answer strong { color: var(--red); font-weight: 500; }
 
   .dev-copy-note {
-    display: none; background: rgba(200, 40, 60, 0.12); color: var(--accent); border-radius: 8px;
+    display: none; background: rgba(200, 40, 60, 0.12); color: var(--red); border-radius: 8px;
     padding: 8px 10px; font-size: 12px; font-weight: 400; margin-bottom: 12px;
     text-align: center; border: 1px solid rgba(200,40,60,0.3);
   }
@@ -505,8 +520,8 @@
   .dev-actions { display: flex; gap: 8px; }
   .dev-actions .modal-btn { font-size: 14px; }
   .dev-actions .modal-btn.telegram {
-    background: var(--btn-gradient); color: #fff;
-    box-shadow: 0 6px 18px var(--btn-shadow);
+    background: var(--red-gradient); color: #fff;
+    box-shadow: 0 6px 18px var(--red-shadow);
   }
   .dev-actions .modal-btn.telegram:disabled { opacity: .5; box-shadow: none; cursor: default; }
 
@@ -521,14 +536,11 @@
 </head>
 <body>
 
-  <!-- =========================================
-       СТАРТОВЫЙ ЭКРАН
-       ========================================= -->
+  <!-- СТАРТОВЫЙ ЭКРАН -->
   <section id="startScreen" class="start-screen" aria-label="Стартовый экран">
     <div class="start-card">
       <h2 class="start-title">Оплата проезда</h2>
       <p class="start-sub">Нажмите и удерживайте кнопку, чтобы начать</p>
-
       <div class="hold-wrap">
         <div class="hold-ring" aria-hidden="true">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -538,14 +550,11 @@
         </div>
         <button id="holdBtn" class="hold-btn" type="button">Начать</button>
       </div>
-
       <p id="holdHint" class="hold-hint">Зажмите и удерживайте 2 секунды</p>
     </div>
   </section>
 
-  <!-- =========================================
-       ДЕМО-ЭКРАН
-       ========================================= -->
+  <!-- ДЕМО-ЭКРАН -->
   <section id="demoScreen" class="demo-screen hidden">
     <div class="demo-card">
       <h2>Оплата проезда</h2>
@@ -561,9 +570,7 @@
     </div>
   </section>
 
-  <!-- =========================================
-       РЕЗУЛЬТАТ
-       ========================================= -->
+  <!-- РЕЗУЛЬТАТ -->
   <section id="resultScreen" class="demo-screen result-screen hidden">
     <div class="demo-card">
       <div class="result-title">Процесс<br>выполнен</div>
@@ -571,9 +578,7 @@
     </div>
   </section>
 
-  <!-- =========================================
-       ВЫБОР ТРАНСПОРТА
-       ========================================= -->
+  <!-- ВЫБОР ТРАНСПОРТА -->
   <section id="selectorScreen" class="selector-screen hidden">
     <div class="selector-card">
       <h2>Выберите транспорт</h2>
@@ -587,9 +592,7 @@
     </div>
   </section>
 
-  <!-- =========================================
-       ГЛАВНЫЙ ЭКРАН
-       ========================================= -->
+  <!-- ГЛАВНЫЙ ЭКРАН (ОРИГИНАЛ — синий/бело-чёрный) -->
   <div id="mainPage" class="hidden">
     <header class="header-wave">
       <svg class="wave-svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
@@ -630,9 +633,7 @@
     </main>
   </div>
 
-  <!-- =========================================
-       МОДАЛКА Т/С
-       ========================================= -->
+  <!-- МОДАЛКА Т/С -->
   <div id="garageModal" class="modal-overlay">
     <div class="modal-card">
       <h3>Т/С (Гаражный номер)</h3>
@@ -646,9 +647,7 @@
     </div>
   </div>
 
-  <!-- =========================================
-       МОДАЛКА РАЗРАБОТЧИКУ
-       ========================================= -->
+  <!-- МОДАЛКА РАЗРАБОТЧИКУ -->
   <div id="devModal" class="modal-overlay">
     <div class="dev-modal-card">
       <div class="dev-modal-header">
@@ -742,10 +741,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const elapsed = now - holdStart;
     const progress = Math.min(1, elapsed / HOLD_DURATION);
     setRing(progress);
-    if (progress >= 1) {
-      finishHold();
-      return;
-    }
+    if (progress >= 1) { finishHold(); return; }
     holdRaf = requestAnimationFrame(stepHold);
   }
 
@@ -947,13 +943,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --- QR-КОД ---
+  const QR_SEED = 20261028;
   function drawQR() {
     const canvas = document.getElementById('qrCanvas');
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     const size = canvas.width;
     const modules = 33;
     const cell = size / modules;
-    let seed = 20261028;
+    let seed = QR_SEED;
 
     function rand() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
     
@@ -1008,6 +1007,26 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
+
+  // Перерисовка QR при возврате на вкладку / из фона / ресайзе
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !mainPage.classList.contains('hidden')) {
+      // небольшая задержка, чтобы браузер точно показал вкладку
+      setTimeout(drawQR, 50);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    if (!mainPage.classList.contains('hidden')) drawQR();
+  });
+  window.addEventListener('focus', () => {
+    if (!mainPage.classList.contains('hidden')) drawQR();
+  });
+  window.addEventListener('resize', () => {
+    if (!mainPage.classList.contains('hidden')) drawQR();
+  });
+  window.addEventListener('orientationchange', () => {
+    if (!mainPage.classList.contains('hidden')) setTimeout(drawQR, 100);
+  });
 
   // --- ТАЙМЕР ---
   let timerInterval;
@@ -1085,9 +1104,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const ok = document.execCommand('copy');
       document.body.removeChild(ta);
       return ok;
-    } catch (e) {
-      return false;
-    }
+    } catch (e) { return false; }
   }
 
   function copyToClipboard(text) {
